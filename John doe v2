@@ -1,0 +1,75 @@
+-- Hacker John Doe Client-Side Script
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+
+-- John Doe appearance IDs
+local johnDoeShirt = 144979101
+local johnDoePants = 144979135
+
+-- Change display name locally (client-side only)
+LocalPlayer.DisplayName = "John Doe"
+LocalPlayer.Name = "John Doe"
+
+-- Change body colors to John Doe white
+if LocalPlayer.Character then
+    local char = LocalPlayer.Character
+
+    -- Remove old shirts/pants
+    for _, item in pairs(char:GetChildren()) do
+        if item:IsA("Shirt") or item:IsA("Pants") then
+            item:Destroy()
+        end
+    end
+
+    -- Add John Doe shirt
+    local shirt = Instance.new("Shirt")
+    shirt.ShirtTemplate = "rbxassetid://"..johnDoeShirt
+    shirt.Parent = char
+
+    -- Add John Doe pants
+    local pants = Instance.new("Pants")
+    pants.PantsTemplate = "rbxassetid://"..johnDoePants
+    pants.Parent = char
+
+    -- White body colors
+    local bodyColors = Instance.new("BodyColors")
+    bodyColors.HeadColor = BrickColor.new("White")
+    bodyColors.LeftArmColor = BrickColor.new("White")
+    bodyColors.RightArmColor = BrickColor.new("White")
+    bodyColors.TorsoColor = BrickColor.new("White")
+    bodyColors.LeftLegColor = BrickColor.new("White")
+    bodyColors.RightLegColor = BrickColor.new("White")
+    bodyColors.Parent = char
+end
+
+-- Optional: Add “hacker aura” glow
+local function addAura()
+    local char = LocalPlayer.Character
+    if not char then return end
+
+    for _, part in pairs(char:GetChildren()) do
+        if part:IsA("BasePart") then
+            local glow = Instance.new("PointLight")
+            glow.Color = Color3.fromRGB(0,255,255) -- hacker cyan glow
+            glow.Range = 8
+            glow.Brightness = 2
+            glow.Parent = part
+        end
+    end
+end
+
+addAura()
+
+-- Optional: make John Doe “follow” nearby players for effect
+RunService.RenderStepped:Connect(function()
+    local char = LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                local target = plr.Character.HumanoidRootPart.Position
+                char.HumanoidRootPart.CFrame = CFrame.new(char.HumanoidRootPart.Position, target)
+            end
+        end
+    end
+end)
